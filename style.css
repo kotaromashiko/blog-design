@@ -1,11 +1,20 @@
-/* ===== 基本設定 ===== */
+/* ==================================================
+   1. 共通設定
+================================================== */
 
 :root {
     --primary: #142438;
     --accent: #007e80;
     --background: #f1f5f9;
-    --text: #334155;
     --surface: #ffffff;
+    --text: #334155;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+
+    --max-width: 960px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
 }
 
 body {
@@ -14,11 +23,13 @@ body {
     font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
 }
 
-/* ===== コンテンツの横幅 ===== */
+/* ==================================================
+   2. レイアウト
+================================================== */
 
 #container-inner {
-    width: min(calc(100% - 32px), 960px);
-    max-width: 960px;
+    width: min(calc(100% - 32px), var(--max-width));
+    max-width: var(--max-width);
     margin: 0 auto;
 }
 
@@ -27,12 +38,21 @@ body {
 #wrapper,
 #main,
 #main-inner {
-    width: 100%;
-    max-width: 100%;
     box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
 }
 
-/* ===== ブログタイトル ===== */
+/* 標準サイドバー */
+
+#box2 {
+    display: none;
+}
+
+/* ==================================================
+   3. ブログタイトル
+================================================== */
 
 #blog-title {
     padding: 40px 16px;
@@ -40,29 +60,34 @@ body {
 }
 
 #title a {
+    color: var(--primary);
     font-size: clamp(24px, 4vw, 36px);
     font-weight: 700;
-    color: var(--primary);
     text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
-/* ===== ナビゲーション ===== */
+/* ==================================================
+   4. ナビゲーション
+================================================== */
 
 .custom-nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 32px;
+
     padding: 18px;
     margin-bottom: 28px;
+
     background-color: var(--primary);
-    border-radius: 12px;
+    border-radius: var(--radius);
 }
 
 .custom-nav a {
-    color: #ffffff;
-    text-decoration: none;
+    color: var(--surface);
     font-weight: 600;
+    text-decoration: none;
     transition: color 0.2s;
 }
 
@@ -70,16 +95,52 @@ body {
     color: #5eead4;
 }
 
-/* ===== 記事カード ===== */
+/* ==================================================
+   5. ホームページ
+================================================== */
+
+.home-hero {
+    padding: 48px 24px;
+    margin-bottom: 32px;
+
+    background-color: var(--primary);
+    color: var(--surface);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.home-hero h1 {
+    color: var(--surface);
+    font-size: 32px;
+}
+
+.home-hero a {
+    display: inline-block;
+
+    padding: 12px 24px;
+    margin-top: 16px;
+
+    background-color: var(--accent);
+    color: var(--surface);
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* ==================================================
+   6. 記事カード
+================================================== */
 
 article.entry {
     box-sizing: border-box;
     width: 100%;
+    min-width: 0;
+
     padding: 32px;
     margin-bottom: 28px;
+
     background-color: var(--surface);
-    border-radius: 16px;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
 }
 
 .entry-title a {
@@ -93,20 +154,28 @@ article.entry {
     color: var(--accent);
 }
 
-/* ===== 記事本文 ===== */
+/* ==================================================
+   7. 記事本文
+================================================== */
 
 .entry-content {
+    min-width: 0;
+    max-width: 100%;
+
     font-size: 16px;
     line-height: 1.9;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
 }
+
+/* 見出し */
 
 .entry-content h2 {
     margin-top: 48px;
     padding: 10px 16px;
-    border-left: 5px solid var(--accent);
-    background-color: #f1f5f9;
+
+    background-color: var(--background);
     color: var(--primary);
+    border-left: 5px solid var(--accent);
 }
 
 .entry-content h3 {
@@ -114,13 +183,20 @@ article.entry {
     color: var(--primary);
 }
 
+/* 画像・埋め込みコンテンツ */
+
 .entry-content img {
     max-width: 100%;
     height: auto;
     border-radius: 8px;
 }
 
-/* ===== 表 ===== */
+.entry-content iframe,
+.entry-content video {
+    max-width: 100%;
+}
+
+/* 表 */
 
 .entry-content table {
     width: 100%;
@@ -130,132 +206,159 @@ article.entry {
 .entry-content th,
 .entry-content td {
     padding: 12px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border);
 }
 
 .entry-content th {
     background-color: var(--primary);
-    color: #ffffff;
+    color: var(--surface);
 }
 
-/* ===== コードブロック ===== */
+/* コードブロック */
 
 .entry-content pre {
-    background-color: #142438;
-    color: #e2e8f0;
+    box-sizing: border-box;
+    max-width: 100%;
     padding: 20px;
+
+    background-color: var(--primary);
+    color: var(--border);
     border-radius: 10px;
     overflow-x: auto;
 }
 
-/* ===== フッター ===== */
-
-.custom-footer {
-    padding: 32px;
-    margin-top: 32px;
-    text-align: center;
-    background-color: var(--primary);
-    color: #ffffff;
-    border-radius: 12px;
-}
-
-.custom-footer a {
-    margin: 0 12px;
-    color: #ffffff;
-}
-
-.home-hero {
-    background: #142438;
-    color: white;
-    padding: 48px 24px;
-    margin-bottom: 32px;
-    border-radius: 16px;
-    text-align: center;
-}
-
-.home-hero h1 {
-    font-size: 32px;
-    color: white;
-}
-
-.home-hero a {
-    display: inline-block;
-    padding: 12px 24px;
-    margin-top: 16px;
-    background: #007e80;
-    color: white;
-    border-radius: 8px;
-    text-decoration: none;
-}
-
-/* ===== 標準サイドバーの非表示 ===== */
-
-#box2 {
-    display: none;
-}
-
-/* ===== プロフィール ===== */
+/* ==================================================
+   8. プロフィール
+================================================== */
 
 .custom-profile {
-    background-color: var(--surface);
     padding: 48px 24px;
-    border-radius: 16px;
+
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
     text-align: center;
     line-height: 1.9;
 }
 
 .custom-profile h1 {
-    font-size: 28px;
-    color: var(--primary);
     margin-bottom: 32px;
+
+    color: var(--primary);
+    font-size: 28px;
 }
 
 .custom-profile h2 {
-    font-size: 26px;
-    color: var(--primary);
     margin-bottom: 4px;
+
+    color: var(--primary);
+    font-size: 26px;
 }
 
 .profile-en {
-    color: #64748b;
     margin-top: 0;
     margin-bottom: 32px;
+    color: var(--text-muted);
 }
 
-.profile-button {
-    display: inline-block;
-    margin-top: 24px;
-    padding: 14px 32px;
-    background-color: var(--primary);
-    color: #ffffff;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.profile-button:hover {
-    background-color: var(--accent);
-    color: #ffffff;
-}
+/* 外部サイトへのリンク */
 
 .profile-links {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 16px;
+
+    margin-top: 24px;
 }
 
-/* ===== スマートフォン対応 ===== */
+.profile-button {
+    display: inline-block;
+    padding: 14px 32px;
+
+    background-color: var(--primary);
+    color: var(--surface);
+    border-radius: 8px;
+
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.profile-button:hover {
+    background-color: var(--accent);
+    color: var(--surface);
+}
+
+/* ==================================================
+   9. フッター
+================================================== */
+
+.custom-footer {
+    padding: 32px;
+    margin-top: 32px;
+
+    background-color: var(--primary);
+    color: var(--surface);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.custom-footer a {
+    margin: 0 12px;
+    color: var(--surface);
+}
+
+/* ==================================================
+   10. スマートフォン対応
+================================================== */
 
 @media (max-width: 600px) {
+
+    /* レイアウト */
+
+    #container,
+    #container-inner,
+    #content,
+    #content-inner,
+    #wrapper,
+    #main,
+    #main-inner,
+    .entry,
+    .entry-content {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+    }
+
     #container-inner {
         width: calc(100% - 24px);
     }
 
+    /* ブログタイトル */
+
+    #blog-title {
+        padding: 24px 12px;
+    }
+
+    /* ナビゲーション */
+
     .custom-nav {
         gap: 16px;
         padding: 14px;
+        margin-bottom: 20px;
     }
+
+    /* ホームページ */
+
+    .home-hero {
+        padding: 32px 16px;
+    }
+
+    .home-hero h1 {
+        font-size: 26px;
+    }
+
+    /* 記事 */
 
     article.entry {
         padding: 20px;
@@ -263,5 +366,41 @@ article.entry {
 
     .entry-content {
         font-size: 15px;
+    }
+
+    .entry-content h2 {
+        margin-top: 32px;
+        padding: 8px 12px;
+    }
+
+    /* 表は内部だけ横スクロール */
+
+    .entry-content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .entry-content th,
+    .entry-content td {
+        padding: 8px;
+    }
+
+    /* コードブロック */
+
+    .entry-content pre {
+        padding: 14px;
+    }
+
+    /* プロフィール */
+
+    .custom-profile {
+        padding: 32px 16px;
+    }
+
+    /* フッター */
+
+    .custom-footer {
+        padding: 24px 16px;
     }
 }
