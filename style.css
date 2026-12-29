@@ -28,6 +28,7 @@ body {
 ================================================== */
 
 #container-inner {
+    box-sizing: border-box;
     width: min(calc(100% - 32px), var(--max-width));
     max-width: var(--max-width);
     margin: 0 auto;
@@ -134,6 +135,7 @@ article.entry {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
+    max-width: 100%;
 
     padding: 32px;
     margin-bottom: 28px;
@@ -159,6 +161,7 @@ article.entry {
 ================================================== */
 
 .entry-content {
+    box-sizing: border-box;
     min-width: 0;
     max-width: 100%;
 
@@ -167,7 +170,7 @@ article.entry {
     overflow-wrap: anywhere;
 }
 
-/* 見出し */
+/* ---------- 見出し ---------- */
 
 .entry-content h2 {
     margin-top: 48px;
@@ -183,7 +186,7 @@ article.entry {
     color: var(--primary);
 }
 
-/* 画像・埋め込みコンテンツ */
+/* ---------- 画像・動画 ---------- */
 
 .entry-content img {
     max-width: 100%;
@@ -196,25 +199,39 @@ article.entry {
     max-width: 100%;
 }
 
-/* 表 */
+/* ---------- 表 ---------- */
 
 .entry-content table {
+    box-sizing: border-box;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 24px 0;
+
     border-collapse: collapse;
 }
 
-.entry-content th,
-.entry-content td {
+.entry-content table th,
+.entry-content table td {
+    box-sizing: border-box;
     padding: 12px;
+
     border: 1px solid var(--border);
+    overflow-wrap: anywhere;
 }
 
-.entry-content th {
-    background-color: var(--primary);
-    color: var(--surface);
+.entry-content table th {
+    background: var(--primary) !important;
+    color: var(--surface) !important;
+    font-weight: 600;
 }
 
-/* コードブロック */
+.entry-content table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* ---------- コードブロック ---------- */
 
 .entry-content pre {
     box-sizing: border-box;
@@ -224,6 +241,7 @@ article.entry {
     background-color: var(--primary);
     color: var(--border);
     border-radius: 10px;
+
     overflow-x: auto;
 }
 
@@ -232,6 +250,7 @@ article.entry {
 ================================================== */
 
 .custom-profile {
+    box-sizing: border-box;
     padding: 48px 24px;
 
     background-color: var(--surface);
@@ -260,7 +279,7 @@ article.entry {
     color: var(--text-muted);
 }
 
-/* 外部サイトへのリンク */
+/* ---------- 外部サイトへのリンク ---------- */
 
 .profile-links {
     display: flex;
@@ -294,6 +313,7 @@ article.entry {
 ================================================== */
 
 .custom-footer {
+    box-sizing: border-box;
     padding: 32px;
     margin-top: 32px;
 
@@ -314,7 +334,7 @@ article.entry {
 
 @media (max-width: 600px) {
 
-    /* レイアウト */
+    /* ---------- レイアウト ---------- */
 
     #container,
     #container-inner,
@@ -334,13 +354,13 @@ article.entry {
         width: calc(100% - 24px);
     }
 
-    /* ブログタイトル */
+    /* ---------- ブログタイトル ---------- */
 
     #blog-title {
         padding: 24px 12px;
     }
 
-    /* ナビゲーション */
+    /* ---------- ナビゲーション ---------- */
 
     .custom-nav {
         gap: 16px;
@@ -348,7 +368,7 @@ article.entry {
         margin-bottom: 20px;
     }
 
-    /* ホームページ */
+    /* ---------- ホームページ ---------- */
 
     .home-hero {
         padding: 32px 16px;
@@ -358,14 +378,15 @@ article.entry {
         font-size: 26px;
     }
 
-    /* 記事 */
+    /* ---------- 記事カード ---------- */
 
     article.entry {
-        padding: 20px;
+        padding: 16px;
     }
 
     .entry-content {
         font-size: 15px;
+        overflow-wrap: anywhere;
     }
 
     .entry-content h2 {
@@ -373,32 +394,54 @@ article.entry {
         padding: 8px 12px;
     }
 
-    /* 表は内部だけ横スクロール */
+    /* ---------- 表のはみ出し対策 ---------- */
 
     .entry-content table {
-        display: block;
+        display: table;
+        box-sizing: border-box;
+
+        width: 100% !important;
+        min-width: 0 !important;
         max-width: 100%;
-        overflow-x: auto;
+
+        margin: 16px 0;
+
+        table-layout: fixed;
+        border-collapse: collapse;
     }
 
-    .entry-content th,
-    .entry-content td {
-        padding: 8px;
+    .entry-content table th,
+    .entry-content table td {
+        min-width: 0;
+        padding: 8px 4px;
+
+        font-size: 12px;
+        line-height: 1.6;
+
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: normal;
     }
 
-    /* コードブロック */
+    /* ---------- コードブロック ---------- */
 
     .entry-content pre {
         padding: 14px;
+        font-size: 13px;
+        overflow-x: auto;
     }
 
-    /* プロフィール */
+    /* ---------- プロフィール ---------- */
 
     .custom-profile {
         padding: 32px 16px;
     }
 
-    /* フッター */
+    .profile-button {
+        padding: 12px 24px;
+    }
+
+    /* ---------- フッター ---------- */
 
     .custom-footer {
         padding: 24px 16px;
