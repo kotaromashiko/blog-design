@@ -1,11 +1,23 @@
-const header = document.getElementById("custom-header");
+const BASE_URL =
+    "https://kotaromashiko.github.io/blog-design";
 
-if (header) {
-    header.innerHTML = `
-        <nav class="custom-nav">
-            <a href="/">ホーム</a>
-            <a href="/archive">記事一覧</a>
-            <a href="/about">プロフィール</a>
-        </nav>
-    `;
+async function loadComponent(id, path) {
+    const element = document.getElementById(id);
+
+    if (!element) return;
+
+    try {
+        const response = await fetch(`${BASE_URL}/${path}`);
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        element.innerHTML = await response.text();
+    } catch (error) {
+        console.error("HTMLの読み込みに失敗:", error);
+    }
 }
+
+loadComponent("custom-header", "components/header.html");
+loadComponent("custom-footer", "components/footer.html");
