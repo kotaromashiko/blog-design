@@ -238,6 +238,13 @@ article.entry {
     color: #ffffff;
 }
 
+.profile-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
 /* ===== スマートフォン対応 ===== */
 
 @media (max-width: 600px) {
