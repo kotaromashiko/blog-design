@@ -1,0 +1,26 @@
+.custom-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding: 20px;
+    background-color: #142438;
+    border-radius: 8px;
+}
+
+.custom-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.custom-nav a:hover {
+    color: #5eead4;
+}
+
+@media (max-width: 600px) {
+    .custom-nav {
+        gap: 16px;
+        padding: 12px;
+    }
+}
