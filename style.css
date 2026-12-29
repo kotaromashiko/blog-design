@@ -188,6 +188,12 @@ article.entry {
     text-decoration: none;
 }
 
+/* ===== 標準サイドバーの非表示 ===== */
+
+#box2 {
+    display: none;
+}
+
 /* ===== スマートフォン対応 ===== */
 
 @media (max-width: 600px) {
