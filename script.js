@@ -29,7 +29,10 @@ async function init() {
         "components/header.html"
     );
 
-    if (location.pathname === "/") {
+    const path = location.pathname.replace(/\/+$/, "");
+
+    // ホーム
+    if (path === "") {
         const loaded = await loadComponent(
             "custom-home",
             "components/home.html"
@@ -38,6 +41,14 @@ async function init() {
         if (loaded) {
             document.getElementById("custom-home").hidden = false;
         }
+    }
+
+    // プロフィール
+    if (path === "/about") {
+        await loadComponent(
+            "main-inner",
+            "components/profile.html"
+        );
     }
 
     await loadComponent(

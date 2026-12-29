@@ -194,6 +194,50 @@ article.entry {
     display: none;
 }
 
+/* ===== プロフィール ===== */
+
+.custom-profile {
+    background-color: var(--surface);
+    padding: 48px 24px;
+    border-radius: 16px;
+    text-align: center;
+    line-height: 1.9;
+}
+
+.custom-profile h1 {
+    font-size: 28px;
+    color: var(--primary);
+    margin-bottom: 32px;
+}
+
+.custom-profile h2 {
+    font-size: 26px;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.profile-en {
+    color: #64748b;
+    margin-top: 0;
+    margin-bottom: 32px;
+}
+
+.profile-button {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 14px 32px;
+    background-color: var(--primary);
+    color: #ffffff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.profile-button:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
 /* ===== スマートフォン対応 ===== */
 
 @media (max-width: 600px) {
