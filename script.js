@@ -1,26 +1,26 @@
-const BASE_URL =
-    "https://kotaromashiko.github.io/blog-design";
+async function init() {
+    await loadComponent(
+        "custom-header",
+        "components/header.html"
+    );
 
-async function loadComponent(id, path) {
-    const element = document.getElementById(id);
-
-    if (!element) return;
-
-    try {
-        const response = await fetch(
-            `${BASE_URL}/${path}`
+    if (location.pathname === "/") {
+        await loadComponent(
+            "custom-home",
+            "components/home.html"
         );
 
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
+        const home = document.getElementById("custom-home");
+
+        if (home && home.children.length > 0) {
+            home.hidden = false;
         }
-
-        element.innerHTML = await response.text();
-
-    } catch (error) {
-        console.error("Component load failed:", error);
     }
+
+    await loadComponent(
+        "custom-footer",
+        "components/footer.html"
+    );
 }
 
-loadComponent("custom-header", "components/header.html");
-loadComponent("custom-footer", "components/footer.html");
+init();
