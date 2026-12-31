@@ -196,15 +196,11 @@ article.entry {
     border-radius: 8px;
 }
 
-/* フォトライフの写真を中央寄せ */
+/* フォトライフの写真 */
 .entry-content img.hatena-fotolife {
+    max-width: min(100%, var(--image-max-width));
     display: block;
     margin: 20px auto;
-}
-
-/* 幅の指定がない写真のデフォルトサイズ */
-.entry-content img.hatena-fotolife:not([width]) {
-    max-width: min(100%, var(--image-max-width));
 }
 
 /* 動画・埋め込みコンテンツ */
